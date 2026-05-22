@@ -11,6 +11,7 @@ Local-first · Markdown-native · Agent-driven
 [![License: MIT](https://img.shields.io/badge/License-MIT-gold.svg)](https://opensource.org/licenses/MIT)
 [![Template](https://img.shields.io/badge/GitHub-Template-gold)](https://github.com/princeniu/KnowledgeOS)
 [![Status](https://img.shields.io/badge/Status-Active-gold)](https://github.com/princeniu/KnowledgeOS)
+[![Case Study](https://img.shields.io/badge/Case_Study-princeniu.com-gold)](https://princeniu.com/projects/knowledgeos)
 
 </div>
 
