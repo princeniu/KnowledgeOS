@@ -111,3 +111,10 @@ Wikilink check passed: 0 broken links.
 ## Start here
 
 Read `QUICKSTART.md`, then customize `config/taxonomy.yaml` if needed.
+
+Useful docs:
+
+- `docs/why-knowledgeos.md` — product philosophy and design rationale
+- `docs/setup-hermes-agent.md` — how to operate the vault with an AI agent
+- `docs/taxonomy-customization.md` — how to rename or extend the folder system
+- `docs/release-checklist.md` — checks before sharing or publishing
