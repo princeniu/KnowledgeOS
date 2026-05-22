@@ -1,14 +1,16 @@
 # KnowledgeOS Starter Vault
 
-A local-first Markdown knowledge system designed to be maintained by an AI agent.
+A local-first personal knowledge system designed to be maintained by AI agents.
 
-KnowledgeOS is not another note-taking template. It is a lightweight operating system for turning daily work, project decisions, learning, research, and ideas into durable context your agent can maintain over time.
+Most knowledge bases fail because humans have to maintain them manually. KnowledgeOS gives AI-heavy users a Markdown-native system where agents can capture useful context, filter private details, route notes by taxonomy, deduplicate repeated ideas, and synthesize current judgment over time.
+
+This is not a generic Obsidian template. It is a starter kit for building an agent-maintained knowledge workflow around files you own.
 
 ## The core idea
 
 > Bring your own taxonomy. KnowledgeOS provides the maintenance system.
 
-Folder names are not the product. The reusable value is the operating protocol:
+Folder names are not the product. The reusable value is the maintenance protocol:
 
 - capture only useful knowledge
 - filter noise and private details
@@ -119,4 +121,5 @@ Useful docs:
 - `docs/example-workflow.md` — concrete raw update → project memory → review flow
 - `docs/taxonomy-customization.md` — how to rename or extend the folder system
 - `docs/customization-playbook.md` — safe customization workflow for folders, packs, and prompts
+- `docs/public-positioning.md` — launch positioning, portfolio bridge copy, and soft commercial CTA
 - `docs/release-checklist.md` — checks before sharing or publishing
