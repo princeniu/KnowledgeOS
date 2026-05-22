@@ -118,4 +118,5 @@ Useful docs:
 - `docs/setup-hermes-agent.md` — how to operate the vault with an AI agent
 - `docs/example-workflow.md` — concrete raw update → project memory → review flow
 - `docs/taxonomy-customization.md` — how to rename or extend the folder system
+- `docs/customization-playbook.md` — safe customization workflow for folders, packs, and prompts
 - `docs/release-checklist.md` — checks before sharing or publishing
