@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/knowledgeos-hero-bg.webp" alt="KnowledgeOS" width="600" />
+<img src="assets/knowledgeos-hero-banner-en.webp" alt="KnowledgeOS" width="720" />
 
 # KnowledgeOS
 
