@@ -21,6 +21,13 @@ DEFAULT_PATTERNS = {
     "env_assignment": r"(?i)^(export\s+)?[A-Z0-9_]*(KEY|TOKEN|SECRET|PASSWORD)[A-Z0-9_]*\s*=\s*.+$",
 }
 
+# Public project references that are NOT private leaks.
+# These patterns suppress findings when the flagged text is an intentional public URL or domain.
+ALLOWLIST_PATTERNS = [
+    r"github\.com/princeniu",          # public GitHub profile and repos
+    r"princeniu\.com",                  # public portfolio domain
+]
+
 SCAN_EXTENSIONS = {".md", ".txt", ".yaml", ".yml", ".json", ".toml", ".py", ".sh", ""}
 SKIP_DIRS = {".git", ".obsidian", "node_modules", ".cache", "dist", "build"}
 
@@ -35,6 +42,7 @@ def iter_files(root: Path):
 
 def scan(root: Path) -> list[str]:
     compiled = {name: re.compile(pattern) for name, pattern in DEFAULT_PATTERNS.items()}
+    allowlist = [re.compile(p) for p in ALLOWLIST_PATTERNS]
     findings: list[str] = []
     self_path = Path(__file__).resolve()
     for path in iter_files(root):
@@ -48,6 +56,9 @@ def scan(root: Path) -> list[str]:
         for line_no, line in enumerate(text.splitlines(), 1):
             for name, pattern in compiled.items():
                 if pattern.search(line):
+                    # Skip if this is an intentional public reference
+                    if any(al.search(line) for al in allowlist):
+                        continue
                     rel = path.relative_to(root)
                     findings.append(f"{rel}:{line_no}: [{name}] {line.strip()}")
     return findings
