@@ -1,0 +1,30 @@
+# KnowledgeOS taxonomy configuration
+# Agents should route by semantic keys, not hardcoded folder names.
+
+taxonomy:
+  inbox: "00-inbox"
+  projects: "02-projects"
+  workflows: "03-workflows"
+  ideas: "04-ideas"
+  learning: "05-learning"
+  research: "06-research"
+  reviews: "90-reviews"
+  archive: "99-archive"
+
+optional_domains:
+  self: "optional-packs/self-reflection"
+  career: "optional-packs/career"
+  design_ux_hfe: "optional-packs/design-ux-hfe"
+  trading_investing: "optional-packs/trading-investing"
+  startup_builder: "optional-packs/startup-builder"
+  content_creator: "optional-packs/content-creator"
+  engineering: "optional-packs/engineering"
+  research_academic: "optional-packs/research-academic"
+
+routing_rules:
+  default_language: "en"
+  allow_bilingual_notes: true
+  prefer_existing_pages: true
+  update_daily_log_after_manual_capture: true
+  require_privacy_filtering: true
+  require_duplicate_search: true

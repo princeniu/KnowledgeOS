@@ -1,0 +1,18 @@
+# OS / editor noise
+.DS_Store
+.obsidian/workspace*.json
+.obsidian/cache/
+
+# Secrets and local runtime files
+.env
+.env.*
+*.key
+*.pem
+*.crt
+*.log
+*.tmp
+
+# Generated artifacts
+.cache/
+dist/
+build/
