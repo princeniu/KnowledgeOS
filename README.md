@@ -139,6 +139,7 @@ These scan for private identifiers, local paths, credentials, and broken wikilin
 - [`docs/setup-hermes-agent.md`](docs/setup-hermes-agent.md) — operate the vault with an AI agent
 - [`docs/example-workflow.md`](docs/example-workflow.md) — raw update → review synthesis walkthrough
 - [`docs/taxonomy-customization.md`](docs/taxonomy-customization.md) — rename or extend the folder system
+- [`docs/schema-pack-pattern.md`](docs/schema-pack-pattern.md) — agent-readable page types, quality bars, and create-safety rules
 - [`docs/customization-playbook.md`](docs/customization-playbook.md) — safe customization workflow
 - [`docs/release-checklist.md`](docs/release-checklist.md) — checks before sharing or publishing
 

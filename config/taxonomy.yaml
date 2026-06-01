@@ -1,5 +1,9 @@
 # KnowledgeOS taxonomy configuration
 # Agents should route by semantic keys, not hardcoded folder names.
+# This file is a lightweight schema pack: it defines paths, page types,
+# quality bars, required sections, and update policies that an agent can read.
+
+schema_version: "0.2"
 
 taxonomy:
   inbox: "00-inbox"
@@ -28,3 +32,180 @@ routing_rules:
   update_daily_log_after_manual_capture: true
   require_privacy_filtering: true
   require_duplicate_search: true
+  require_evidence_labeled_create_decisions: true
+
+retrieval_evidence:
+  labels:
+    exact_title_match: "Title, file name, or frontmatter title exactly matches the target topic."
+    alias_hit: "Alias, abbreviation, translated name, or known synonym matches."
+    keyword_exact: "Core keyword or phrase matches a likely target page."
+    high_semantic_match: "Meaning is highly related even without exact keyword evidence."
+    weak_semantic: "Weak semantic similarity; not enough to block a new page by itself."
+    no_match: "No reliable candidate page found."
+  create_safety:
+    exists: "A clear target page exists; update it instead of creating a duplicate."
+    probable: "A target may exist; inspect candidates or ask before creating."
+    unknown: "No reliable candidate exists; creation is allowed if the quality bar passes."
+
+page_types:
+  - name: project
+    path_key: projects
+    purpose: "Long-term project memory with status, decisions, evidence, and next actions."
+    quality_bar:
+      - status_change
+      - decision
+      - milestone
+      - architecture_change
+      - portfolio_material
+    required_sections:
+      - "Project Summary"
+      - "Current Status"
+      - "Current Judgment / Compiled Truth"
+      - "Key Decisions"
+      - "Evidence Timeline"
+      - "Next Actions"
+      - "Relations"
+    update_policy:
+      duplicate: update_existing
+      timeline: append_only
+      current_judgment: rewrite_when_evidence_changes
+      create_when: "No existing project page or adjacent page can hold the information."
+
+  - name: workflow
+    path_key: workflows
+    purpose: "Reusable procedure, prompt, checklist, automation, or operating pattern."
+    quality_bar:
+      - reusable_steps
+      - repeated_task
+      - automation_pattern
+      - error_prevention
+    required_sections:
+      - "Purpose"
+      - "When to use"
+      - "Steps"
+      - "Pitfalls"
+      - "Verification"
+    update_policy:
+      duplicate: update_existing
+      timeline: optional
+      create_when: "The procedure is reusable and not already covered by an existing workflow."
+
+  - name: idea
+    path_key: ideas
+    purpose: "Product, research, business, writing, or system hypothesis."
+    quality_bar:
+      - decision_value
+      - product_insight
+      - strategic_option
+      - future_experiment
+    required_sections:
+      - "Summary"
+      - "Why it matters"
+      - "Assumptions"
+      - "Risks"
+      - "Next action"
+    update_policy:
+      duplicate: merge_into_existing_idea
+      create_when: "The idea has durable value and is not just a one-off thought."
+
+  - name: learning_note
+    path_key: learning
+    purpose: "Concepts, frameworks, study material, book/course/paper notes."
+    quality_bar:
+      - reusable_concept
+      - study_value
+      - source_backed_explanation
+    required_sections:
+      - "Summary"
+      - "Key ideas"
+      - "Application"
+      - "Sources"
+    update_policy:
+      duplicate: update_existing
+      create_when: "The note will reduce future relearning or support a project."
+
+  - name: research_concept
+    path_key: research
+    path_suffix: "concepts"
+    purpose: "Reusable concept or mental model grounded in sources or repeated use."
+    quality_bar:
+      - source_backed
+      - cross_project_reuse
+      - decision_value
+    required_sections:
+      - "Current Judgment / Compiled Truth"
+      - "Evidence Timeline"
+      - "Relations"
+      - "Sources"
+    update_policy:
+      duplicate: update_existing
+      create_when: "The concept is durable, source-backed, and cannot be better handled inside an existing page."
+
+  - name: research_entity
+    path_key: research
+    path_suffix: "entities"
+    purpose: "Tool, platform, person, organization, model, or project worth tracking."
+    quality_bar:
+      - important_entity
+      - recurring_reference
+      - project_relevance
+    required_sections:
+      - "Current Judgment / Compiled Truth"
+      - "Evidence Timeline"
+      - "Relations"
+      - "Sources"
+    update_policy:
+      duplicate: update_existing
+      create_when: "The entity is likely to recur or affects project/product decisions."
+
+  - name: comparison
+    path_key: research
+    path_suffix: "comparisons"
+    purpose: "Tradeoff analysis between options."
+    quality_bar:
+      - decision_support
+      - reusable_tradeoff
+      - multiple_options
+    required_sections:
+      - "Question"
+      - "Options"
+      - "Tradeoffs"
+      - "Recommendation"
+      - "Sources"
+    update_policy:
+      duplicate: update_existing
+      create_when: "The comparison will prevent future repeated analysis."
+
+  - name: query_synthesis
+    path_key: research
+    path_suffix: "queries"
+    purpose: "Synthesized answer to a high-value question."
+    quality_bar:
+      - high_value_question
+      - synthesis_not_summary
+      - future_reuse
+    required_sections:
+      - "Question"
+      - "Short answer"
+      - "Reasoning"
+      - "Sources"
+      - "Next action"
+    update_policy:
+      duplicate: update_existing
+      create_when: "The answer is expensive to re-derive and likely to be asked again."
+
+  - name: review
+    path_key: reviews
+    purpose: "Daily, weekly, monthly, or maintenance synthesis."
+    quality_bar:
+      - captures_decisions
+      - identifies_patterns
+      - supports_next_actions
+    required_sections:
+      - "Captures"
+      - "Updated Files"
+      - "Patterns"
+      - "Open Questions"
+    update_policy:
+      duplicate: append_to_existing_daily_or_weekly
+      create_when: "A review period does not yet have a file."

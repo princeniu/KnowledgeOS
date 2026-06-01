@@ -4,6 +4,8 @@ KnowledgeOS separates the maintenance system from the user's personal taxonomy.
 
 The default folders are intentionally small and generic. You can rename or extend them as long as the semantic mapping in `config/taxonomy.yaml` stays accurate.
 
+`config/taxonomy.yaml` is now a lightweight schema pack: it defines routes, page types, quality bars, required sections, update policies, retrieval evidence labels, and create-safety states. See `docs/schema-pack-pattern.md` for the agent-facing pattern.
+
 ## Core principle
 
 > The agent routes by meaning, not fixed path names.
@@ -23,6 +25,18 @@ taxonomy:
   reviews: "90-reviews"
   archive: "99-archive"
 ```
+
+## Schema pack-lite
+
+Beyond folder names, `config/taxonomy.yaml` also defines agent-readable maintenance rules:
+
+- `page_types` — semantic note types and their target route.
+- `quality_bar` — why a note deserves to exist.
+- `required_sections` — sections durable pages should maintain.
+- `update_policy` — whether to update, append, rewrite a judgment, or create.
+- `retrieval_evidence` and `create_safety` — labels for explainable deduplication and new-page creation.
+
+See `docs/schema-pack-pattern.md` for the full pattern.
 
 ## Renaming a folder
 
