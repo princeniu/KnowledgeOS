@@ -14,17 +14,7 @@ For example, the agent should think “this is a project memory” and then look
 
 ## Default core taxonomy
 
-```yaml
-taxonomy:
-  inbox: "00-inbox"
-  projects: "02-projects"
-  workflows: "03-workflows"
-  ideas: "04-ideas"
-  learning: "05-learning"
-  research: "06-research"
-  reviews: "90-reviews"
-  archive: "99-archive"
-```
+Read the current mappings under `taxonomy` in the [configuration](../config/taxonomy.yaml).
 
 ## Schema pack-lite
 
@@ -51,6 +41,8 @@ Update:
 ```yaml
 learning: "05-studies"
 ```
+
+Update the affected navigation links in `INDEX.md` and in any notes that refer to the old folder. Verify the result using the release checks.
 
 ## Adding a new domain
 

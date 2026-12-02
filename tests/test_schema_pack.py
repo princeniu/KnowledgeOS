@@ -24,6 +24,21 @@ class SchemaPack(unittest.TestCase):
                     self.assertTrue((directory / "README.md").is_file(), route)
                     self.assertIn(f"[[{route}/README]]", index)
 
+    def test_pack_entry_points_resolve_to_the_consent_rule(self):
+        protocol = (ROOT / "CAPTURE_PROTOCOL.md").read_text(encoding="utf-8")
+        self.assertIn("### Optional domains", protocol.splitlines())
+        for route in self.schema["optional_domains"].values():
+            with self.subTest(route=route):
+                rules = (ROOT / route / "agent-routing-rules.md").read_text(encoding="utf-8")
+                self.assertIn("[[CAPTURE_PROTOCOL#Optional domains]]", rules)
+
+    def test_period_indexes_follow_the_configured_route(self):
+        for index, cadence in (("DAILY_LOG.md", "daily"), ("WEEKLY_REVIEW.md", "weekly")):
+            text = (ROOT / index).read_text(encoding="utf-8")
+            self.assertIn(f"<reviews>/{cadence}/", text)
+            self.assertIn("taxonomy.reviews", text)
+            self.assertNotIn(f"{self.schema['taxonomy']['reviews']}/{cadence}/", text)
+
     def test_page_type_templates(self):
         types = self.schema["page_types"]
         self.assertEqual(len(types), len({page["name"] for page in types}))

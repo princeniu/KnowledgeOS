@@ -1,13 +1,25 @@
 # Agent Prompt Examples
 
+Run these in a file-capable agent with access to the chosen vault.
+
 ## Capture
 
 ```text
-Read MEMORY_RULES.md, CAPTURE_PROTOCOL.md, KNOWLEDGE_SCHEMA.md, and config/taxonomy.yaml. Save the following into KnowledgeOS if it passes the quality bar: ...
+Follow CAPTURE_PROTOCOL.md in this vault, including its required first reads. Evaluate this input for capture and report the result.
+
+[Paste the input here]
+```
+
+## Project update
+
+```text
+Follow CAPTURE_PROTOCOL.md to update the relevant project memory with this decision and its evidence.
+
+[Paste the update here]
 ```
 
 ## Weekly review
 
 ```text
-Synthesize this week's daily logs. Update current judgments, unresolved questions, and next actions. Do not invent facts.
+Read WEEKLY_REVIEW.md and the recent daily records. Use relevant project, workflow and research pages to explain decisions, recurring patterns, stale or conflicting notes, unresolved questions and next actions. Trace factual claims to the source pages. Save the synthesis at the configured weekly path and update the weekly index.
 ```

@@ -21,15 +21,7 @@ I started a small project to test a local-first habit tracker. The key decision 
 
 ## Step 1. Agent reads the operating context
 
-Before writing, the agent reads:
-
-```text
-MEMORY_RULES.md
-CAPTURE_PROTOCOL.md
-KNOWLEDGE_SCHEMA.md
-config/taxonomy.yaml
-INDEX.md
-```
+The agent starts with the [capture protocol and its required first reads](../CAPTURE_PROTOCOL.md#required-first-reads).
 
 The agent checks:
 
@@ -182,19 +174,4 @@ This workflow demonstrates the reusable pattern:
 
 ## Minimal prompt to reproduce this flow
 
-```text
-Save this to KnowledgeOS if it has long-term value.
-
-Before writing:
-1. Read MEMORY_RULES.md, CAPTURE_PROTOCOL.md, KNOWLEDGE_SCHEMA.md, config/taxonomy.yaml, and INDEX.md.
-2. Decide whether this is worth saving.
-3. Remove private or sensitive details.
-4. Search for related existing notes.
-5. Update an existing page if possible.
-6. Create a new page only if needed.
-7. Update today's daily log.
-8. Report what changed.
-
-Content:
-[PASTE UPDATE HERE]
-```
+Use the [capture prompt](agent-prompts.md#capture) with the scenario above.

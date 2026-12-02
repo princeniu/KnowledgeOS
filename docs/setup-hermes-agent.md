@@ -42,84 +42,19 @@ Do not hardcode folder paths into prompts if you plan to rename categories later
 
 ## 4. Give the agent operating context
 
-Before the agent writes to the vault, give it these files as required context:
-
-```text
-MEMORY_RULES.md
-CAPTURE_PROTOCOL.md
-KNOWLEDGE_SCHEMA.md
-config/taxonomy.yaml
-INDEX.md
-```
-
-The agent should understand:
-
-- what should be saved
-- what should not be saved
-- how to filter private details
-- how to route knowledge by semantic category
-- how to avoid duplicate notes
-- how to update existing pages
-- how to update daily logs
+Start with the vault's [capture protocol](../CAPTURE_PROTOCOL.md). It lists the operating files and the write procedure. Use the [capture prompt](agent-prompts.md#capture) for a first save.
 
 ## 5. Use a capture prompt
 
-Example prompt:
-
-```text
-Save this to KnowledgeOS if it has long-term value.
-
-Before writing:
-1. Read MEMORY_RULES.md, CAPTURE_PROTOCOL.md, KNOWLEDGE_SCHEMA.md, config/taxonomy.yaml, and INDEX.md.
-2. Decide whether this is worth saving.
-3. Remove private or sensitive details.
-4. Search for related existing notes.
-5. Update an existing page if possible.
-6. Create a new page only if needed.
-7. Update today's daily log.
-8. Report what changed.
-
-Content:
-[PASTE CONTENT HERE]
-```
+Give the agent a synthetic project decision and check the reported changed paths against the page and its daily entry.
 
 ## 6. Use a project-memory prompt
 
-Example prompt:
-
-```text
-Update the relevant project memory in KnowledgeOS.
-
-Use the taxonomy config to find the projects folder.
-Search for an existing project file first.
-Update current status, decisions, timeline, open questions, or next actions as appropriate.
-Do not create duplicates.
-Update today's daily log after writing.
-
-Project update:
-[PASTE UPDATE HERE]
-```
+The [project update prompt](agent-prompts.md#project-update) targets an existing project. Inspect its current judgment and dated evidence after the update.
 
 ## 7. Use a weekly synthesis prompt
 
-Example prompt:
-
-```text
-Create a weekly KnowledgeOS review.
-
-Read the recent daily logs, active project files, and relevant workflow/research notes.
-Synthesize:
-- important changes
-- decisions made
-- repeated patterns
-- stale or conflicting notes
-- project next actions
-- maintenance issues
-
-Do not dump raw logs.
-Write the weekly review under the reviews path from config/taxonomy.yaml.
-Update the weekly review index if present.
-```
+Use the [weekly review prompt](agent-prompts.md#weekly-review) once several daily records exist.
 
 ## 8. Validate the vault
 

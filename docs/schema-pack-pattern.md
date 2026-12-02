@@ -24,35 +24,15 @@ A folder map tells an agent where files live. A schema pack tells the agent how 
 
 ## Agent workflow
 
-Before writing to the vault, an agent should:
-
-1. Read `MEMORY_RULES.md`, `CAPTURE_PROTOCOL.md`, `KNOWLEDGE_SCHEMA.md`, and `config/taxonomy.yaml`.
-2. Decide whether the input passes the quality bar.
-3. Apply privacy filtering.
-4. Pick a `page_type` by meaning, not by hardcoded folder path.
-5. Resolve the path from `taxonomy` and optional `path_suffix`.
-6. Search likely target pages and adjacent pages.
-7. Label retrieval evidence and create safety.
-8. Update an existing page when possible.
-9. Create a new page only when the schema and create-safety state allow it.
-10. Update the daily log after manual captures.
+Follow the [capture protocol](../CAPTURE_PROTOCOL.md#manual-capture).
 
 ## Retrieval evidence labels
 
-Use these labels to make deduplication and create decisions explainable:
-
-- `exact_title_match` — title, filename, or frontmatter title matches the target topic.
-- `alias_hit` — alias, abbreviation, translated name, or synonym matches.
-- `keyword_exact` — core keyword or phrase appears in a likely target page.
-- `high_semantic_match` — topic is highly related without exact keyword evidence.
-- `weak_semantic` — weak similarity only; not enough to block a new page by itself.
-- `no_match` — no reliable candidate page found.
+Describe what matched using `retrieval_evidence.labels` in [the schema pack](../config/taxonomy.yaml).
 
 ## Create safety states
 
-- `exists` — a clear target page exists. Update it instead of creating a duplicate.
-- `probable` — a target may exist. Inspect candidates or ask before creating.
-- `unknown` — no reliable candidate exists. Creation is allowed if the quality bar passes.
+Use `retrieval_evidence.create_safety` from the same file to decide how to act on the evidence. A similar topic can warrant closer inspection even when the title differs.
 
 ## Page type contract
 

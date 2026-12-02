@@ -4,38 +4,11 @@ KnowledgeOS separates raw inputs, durable notes, and maintained judgments.
 
 ## Page types
 
-### Project memory
-
-Long-running effort with status, decisions, evidence, and next actions.
-
-### Workflow
-
-Reusable procedure, prompt, automation, checklist, or operating pattern.
-
-### Idea
-
-Product, research, business, writing, or system hypothesis.
-
-### Learning note
-
-Concepts, frameworks, study material, book/course/paper notes.
-
-### Source-backed research
-
-Knowledge grounded in a source, stored with provenance.
-
-### Review
-
-Daily, weekly, monthly, or maintenance synthesis.
+Choose from the page types in [the taxonomy](config/taxonomy.yaml). Each entry owns its meaning, route, required sections and update policy.
 
 ## Source-backed compiled knowledge
 
-Use these subtypes inside the research area when helpful:
-
-- `concept` — reusable idea or mental model
-- `entity` — tool, platform, person, organization, model, project
-- `comparison` — tradeoff analysis between options
-- `query` — synthesized answer to a high-value question
+Research includes concept, entity, comparison and query synthesis. Existing notes may use short type names such as `concept`; retain their metadata when updating them.
 
 ## Recommended frontmatter
 
