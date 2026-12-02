@@ -24,12 +24,11 @@ DEFAULT_PATTERNS = {
     "env_assignment": r"(?i)^(export\s+)?[A-Z0-9_]*(KEY|TOKEN|SECRET|PASSWORD)[A-Z0-9_]*\s*=\s*.+$",
 }
 
-# Public project references that are NOT private leaks.
-# These patterns suppress findings when the flagged text is an intentional public URL or domain.
-ALLOWLIST_PATTERNS = [
-    r"github\.com/princeniu",          # public GitHub profile and repos
-    r"princeniu\.com",                  # public portfolio domain
-]
+# Exempt only the account/domain text when checking for private identities.
+PUBLIC_REFERENCES = re.compile(
+    r"https://img\.shields\.io/badge/Case_Study-princeniu\.com-gold(?![\w-])|"
+    r"(?<![\w.@/-])(?:https?://)?(?:github\.com/princeniu(?![\w-])|princeniu\.com(?![.\w-]))"
+)
 
 SCAN_EXTENSIONS = {".md", ".txt", ".yaml", ".yml", ".json", ".toml", ".py", ".sh", ""}
 
@@ -40,23 +39,17 @@ def iter_files(root: Path):
 
 def scan(root: Path) -> list[str]:
     compiled = {name: re.compile(pattern) for name, pattern in DEFAULT_PATTERNS.items()}
-    allowlist = [re.compile(p) for p in ALLOWLIST_PATTERNS]
     findings: list[str] = []
     self_path = Path(__file__).resolve()
     for path in iter_files(root):
         # Do not flag the scanner's own pattern definitions.
         if path.resolve() == self_path:
             continue
-        try:
-            text = path.read_text(encoding="utf-8")
-        except UnicodeDecodeError:
-            text = path.read_text(errors="ignore")
+        text = path.read_text(encoding="utf-8", errors="ignore")
         for line_no, line in enumerate(text.splitlines(), 1):
             for name, pattern in compiled.items():
-                if pattern.search(line):
-                    # Skip if this is an intentional public reference
-                    if any(al.search(line) for al in allowlist):
-                        continue
+                subject = PUBLIC_REFERENCES.sub(" ", line) if name == "private_identity" else line
+                if pattern.search(subject):
                     rel = path.relative_to(root)
                     findings.append(f"{rel}:{line_no}: [{name}] {line.strip()}")
     return findings

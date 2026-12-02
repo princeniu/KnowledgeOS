@@ -53,6 +53,19 @@ class VaultChecks(unittest.TestCase):
         })
         self.assertEqual(run_check(LINKS, self.root).returncode, 0)
 
+    def test_public_reference_allows_only_its_own_identity(self):
+        account = "prince" + "niu"
+        public = "https://github.com/" + account + "/KnowledgeOS"
+        marker = "pass" + "word: example"
+        self.write("page.md", f"{public}\n{public} {marker}\n{account} {public}\n")
+        result = run_check(PRIVACY, self.root)
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(result.stdout.splitlines(), [
+            "Privacy scan failed: 2 finding(s).",
+            f"page.md:2: [credentials] {public} {marker}",
+            f"page.md:3: [private_identity] {account} {public}",
+        ])
+
     def test_missing_root(self):
         for script in (LINKS, PRIVACY):
             result = run_check(script, self.root, "absent")

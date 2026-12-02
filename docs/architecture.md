@@ -38,10 +38,10 @@ There is no application UI, network API, database, cache, authentication service
 | Batch | Evidence and decision | Verification |
 | --- | --- | --- |
 | File discovery | Both commands implemented the same six exclusions against absolute path components. A vault nested under a directory named build was silently skipped. Share one root-relative, pruned traversal and CLI input boundary. Keep each command's own extensions, matching logic and output. A single combined scanner would couple unrelated policies. | CLI fixtures cover default and explicit roots, typed discovery, exclusions, resolution, output and invalid roots. |
+| Privacy rules | Limit the public identity exemption to the actual public reference. A line-wide exemption hid other identities and unrelated categories. Preserve the diagnostic format and category names. | A mixed-content fixture checks both identity and credential diagnostics alongside allowed project references. |
 
 Remaining work found at the initial audit of `0f4e2e1`:
 
-- The privacy allowlist suppresses unrelated findings on a line containing a public reference.
 - Schema version 0.2 defines required sections while shipped templates still use an older generic outline. Research has four types and one generic template.
 - Setup material restates capture steps, evidence labels and default paths. Review indexes assume default routing.
 - Eight pack routing files repeat one consent rule. Each pack also supports use as a standalone copy.
