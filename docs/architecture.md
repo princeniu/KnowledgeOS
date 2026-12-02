@@ -39,10 +39,10 @@ There is no application UI, network API, database, cache, authentication service
 | --- | --- | --- |
 | File discovery | Both commands implemented the same six exclusions against absolute path components. A vault nested under a directory named build was silently skipped. Share one root-relative, pruned traversal and CLI input boundary. Keep each command's own extensions, matching logic and output. A single combined scanner would couple unrelated policies. | CLI fixtures cover default and explicit roots, typed discovery, exclusions, resolution, output and invalid roots. |
 | Privacy rules | Limit the public identity exemption to the actual public reference. A line-wide exemption hid other identities and unrelated categories. Preserve the diagnostic format and category names. | A mixed-content fixture checks both identity and credential diagnostics alongside allowed project references. |
+| Schema and starter content | Keep the YAML editable and the templates directly usable in Markdown. Use the template in the resolved subtype directory when present, otherwise the area template. Concept and entity share the existing research template. Comparison and query each need a different outline. A generator would add a build step for vault authors. | All nine page types resolve to templates with their required sections. Typed examples and index routes are checked against the same YAML. The original content failed 15 checks. |
 
 Remaining work found at the initial audit of `0f4e2e1`:
 
-- Schema version 0.2 defines required sections while shipped templates still use an older generic outline. Research has four types and one generic template.
 - Setup material restates capture steps, evidence labels and default paths. Review indexes assume default routing.
 - Eight pack routing files repeat one consent rule. Each pack also supports use as a standalone copy.
 - Release checks are manual. There is no automated test gate for the schema, public commands or dependency direction.

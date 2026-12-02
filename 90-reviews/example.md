@@ -1,10 +1,20 @@
-# Example Weekly Review
+---
+type: review
+---
+# Weekly trial review
 
-## Summary
-This is synthetic example content. Replace it with your own notes.
+## Captures
 
-## Why it matters
-Shows how this section can be structured without relying on private data.
+The habit-tracker trial adopted one dated Markdown record per day.
 
-## Next Actions
-- Customize this example or delete it after setup.
+## Updated Files
+
+The project page records the decision. The workflow page describes the weekly count.
+
+## Patterns
+
+Missing days make the denominator important when reporting results.
+
+## Open Questions
+
+Would an optional comment explain exceptional days?

@@ -1,10 +1,24 @@
-# Example Research Query
+---
+type: query_synthesis
+---
+# What can the trial establish?
 
-## Summary
-This is synthetic example content. Replace it with your own notes.
+## Question
 
-## Why it matters
-Shows how this section can be structured without relying on private data.
+Can seven days of habit records establish a lasting trend?
 
-## Next Actions
-- Customize this example or delete it after setup.
+## Short answer
+
+They can identify gaps in the recording process.
+
+## Reasoning
+
+A short trial tests whether the format captures usable observations. It provides little evidence about long-term behavior.
+
+## Sources
+
+The synthetic project and workflow examples in this vault.
+
+## Next action
+
+Record the next week using the same fields.
