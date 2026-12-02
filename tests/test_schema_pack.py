@@ -14,6 +14,18 @@ class SchemaPack(unittest.TestCase):
     def setUpClass(cls):
         cls.schema = yaml.safe_load((ROOT / "config/taxonomy.yaml").read_text(encoding="utf-8"))
 
+    def test_published_schema_vocabulary(self):
+        # Users can extend the starter. Existing capture prompts still use these identifiers.
+        self.assertLessEqual(
+            {"project", "workflow", "idea", "learning_note", "research_concept",
+             "research_entity", "comparison", "query_synthesis", "review"},
+            {page["name"] for page in self.schema["page_types"]},
+        )
+        evidence = self.schema["retrieval_evidence"]
+        self.assertLessEqual({"exact_title_match", "alias_hit", "keyword_exact", "high_semantic_match",
+                              "weak_semantic", "no_match"}, evidence["labels"].keys())
+        self.assertLessEqual({"exists", "probable", "unknown"}, evidence["create_safety"].keys())
+
     def test_routes_and_index(self):
         index = (ROOT / "INDEX.md").read_text(encoding="utf-8")
         for group in ("taxonomy", "optional_domains"):
@@ -44,6 +56,9 @@ class SchemaPack(unittest.TestCase):
         self.assertEqual(len(types), len({page["name"] for page in types}))
         for page in types:
             with self.subTest(page=page["name"]):
+                self.assertTrue(page["quality_bar"])
+                self.assertTrue(page["required_sections"])
+                self.assertTrue(page["update_policy"]["create_when"])
                 area = ROOT / self.schema["taxonomy"][page["path_key"]]
                 directory = (area / page.get("path_suffix", "")).resolve()
                 self.assertTrue(directory.is_relative_to(area.resolve()))

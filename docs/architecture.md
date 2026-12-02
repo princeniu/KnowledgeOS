@@ -41,7 +41,23 @@ There is no application UI, network API, database, cache, authentication service
 | Privacy rules | Limit the public identity exemption to the actual public reference. A line-wide exemption hid other identities and unrelated categories. Preserve the diagnostic format and category names. | A mixed-content fixture checks both identity and credential diagnostics alongside allowed project references. |
 | Schema and starter content | Keep the YAML editable and the templates directly usable in Markdown. Use the template in the resolved subtype directory when present, otherwise the area template. Concept and entity share the existing research template. Comparison and query each need a different outline. A generator would add a build step for vault authors. | All nine page types resolve to templates with their required sections. Typed examples and index routes are checked against the same YAML. The original content failed 15 checks. |
 | Capture and review | Route all operational prompts through the capture protocol. Use the YAML vocabulary directly and resolve the daily and weekly paths from the configured reviews area. Keep a routing file in each optional pack because users copy individual packs; each points to the same consent rule in the vault. The worked example retains concrete default paths. | Every shipped pack references the same protocol heading. The period indexes refer to the configured route. |
+| Verification | Preserve the two standalone Python commands and add a contributor-only YAML dependency. CI exercises their actual entry points on Linux and Windows, checks templates and vocabulary, and guards the one-way import graph. No vault-specific package or build step is required for readers. | Run the commands below in a clean checkout. CI suppresses matched privacy text in shared logs. |
 
-Remaining work found at the initial audit of `0f4e2e1`:
+## Contributor checks
 
-- Release checks are manual. There is no automated test gate for the schema, public commands or dependency direction.
+From the root, use Python 3.9 or newer in a development environment outside the vault.
+
+```sh
+python -m pip install -r requirements-dev.txt
+python -m unittest discover
+python docs/scripts/check_wikilinks.py .
+python docs/scripts/privacy_scan.py .
+```
+
+The CLI and template tests use synthetic files or the shipped starter. After changing route values, repair incoming links and run these checks before shipping.
+
+## Open decisions
+
+- Keep the generic inbox and archive templates. They represent staging and retention and have no durable page type in the schema.
+- Keep the editable templates inside each optional domain. A pack can be copied independently and its owner may change it without affecting other domains.
+- A live capture daemon, distributed write coordinator or owner-specific scheduler would introduce a new runtime and authorization model. The starter supplies an operator procedure. Any such product change requires a separate decision.
