@@ -16,3 +16,6 @@
 .cache/
 dist/
 build/
+
+# Python validation scripts
+__pycache__/

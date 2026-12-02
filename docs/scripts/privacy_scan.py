@@ -8,10 +8,13 @@ flag user-specific names, absolute paths, credentials, and platform identifiers.
 
 from __future__ import annotations
 
-import argparse
 import re
-import sys
 from pathlib import Path
+
+if __package__:
+    from .vault_files import vault_files, vault_root
+else:  # Direct script invocation
+    from vault_files import vault_files, vault_root
 
 DEFAULT_PATTERNS = {
     "private_identity": r"Prince|princeniu|Zhuo\s*Niu|牛拙",
@@ -29,15 +32,10 @@ ALLOWLIST_PATTERNS = [
 ]
 
 SCAN_EXTENSIONS = {".md", ".txt", ".yaml", ".yml", ".json", ".toml", ".py", ".sh", ""}
-SKIP_DIRS = {".git", ".obsidian", "node_modules", ".cache", "dist", "build"}
 
 
 def iter_files(root: Path):
-    for path in root.rglob("*"):
-        if any(part in SKIP_DIRS for part in path.parts):
-            continue
-        if path.is_file() and path.suffix in SCAN_EXTENSIONS:
-            yield path
+    return vault_files(root, SCAN_EXTENSIONS)
 
 
 def scan(root: Path) -> list[str]:
@@ -65,14 +63,7 @@ def scan(root: Path) -> list[str]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Scan a KnowledgeOS vault for private data before publishing.")
-    parser.add_argument("root", nargs="?", default=".", help="Vault root to scan. Defaults to current directory.")
-    args = parser.parse_args()
-
-    root = Path(args.root).expanduser().resolve()
-    if not root.exists():
-        print(f"ERROR: root does not exist: {root}", file=sys.stderr)
-        return 2
+    root = vault_root("Scan a KnowledgeOS vault for private data before publishing.")
 
     findings = scan(root)
     if findings:

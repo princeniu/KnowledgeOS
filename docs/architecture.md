@@ -1,0 +1,48 @@
+# Maintaining the Starter Vault
+
+## Architecture and state
+
+The shipped product is a collection of editable files. An external agent reads the capture protocol and writes Markdown on the owner's behalf. Opening the vault requires no installation. Git and Obsidian consume the same files.
+
+| Authority | Owns | Consumers |
+| --- | --- | --- |
+| `MEMORY_RULES.md` | Admissibility, privacy and general note format | Capture protocol, external operator |
+| `config/taxonomy.yaml` | Routing, page types, section names, per-type quality and update policies, retrieval labels | Operator, templates and examples |
+| `CAPTURE_PROTOCOL.md` | Ordered capture, source ingest and reporting procedure | Setup instructions and prompts |
+| `KNOWLEDGE_SCHEMA.md` | Provenance, frontmatter and interpretation of current judgment versus history | Operator and page authors |
+| Routed Markdown files | Durable content, dated evidence and current judgment | Editor, operator, reviews |
+| Daily and weekly indexes | Navigation to period records | Operator and reader |
+| Optional packs | Domain-specific guidance and starter content | Operator after owner enablement |
+| `docs/scripts/` | Read-only release diagnostics | Documented CLI commands and contributors |
+
+```mermaid
+flowchart LR
+    Input --> Agent
+    Rules[Memory rules and capture protocol] --> Agent
+    Schema[Taxonomy and page conventions] --> Agent
+    Agent --> Pages[Routed Markdown pages]
+    Agent --> Reviews[Daily and weekly records]
+    Pages --> Reviews
+    Pages --> Editor[Markdown editor or Obsidian]
+    Pages --> Checks[Release checks]
+    Schema --> Checks
+    Reviews --> Checks
+```
+
+The two Python commands share file discovery and root validation through `vault_files.py`. Link resolution belongs to the wikilink checker. Pattern matching and diagnostic categories belong to the privacy scanner. Both commands accept an optional vault root and return 0 on success, 1 for findings and 2 for invalid CLI input. No check writes notes. The operator owns write authorization and serialization when several agents edit a live vault.
+
+There is no application UI, network API, database, cache, authentication service or retry worker in the starter. The WebP assets illustrate the guide. File permissions and Git access belong to the host. The release diagnostics use stdout for findings and stderr for input errors. Private installations may supply additional runtime components outside this repository.
+
+## Decisions and work queue
+
+| Batch | Evidence and decision | Verification |
+| --- | --- | --- |
+| File discovery | Both commands implemented the same six exclusions against absolute path components. A vault nested under a directory named build was silently skipped. Share one root-relative, pruned traversal and CLI input boundary. Keep each command's own extensions, matching logic and output. A single combined scanner would couple unrelated policies. | CLI fixtures cover default and explicit roots, typed discovery, exclusions, resolution, output and invalid roots. |
+
+Remaining work found at the initial audit of `0f4e2e1`:
+
+- The privacy allowlist suppresses unrelated findings on a line containing a public reference.
+- Schema version 0.2 defines required sections while shipped templates still use an older generic outline. Research has four types and one generic template.
+- Setup material restates capture steps, evidence labels and default paths. Review indexes assume default routing.
+- Eight pack routing files repeat one consent rule. Each pack also supports use as a standalone copy.
+- Release checks are manual. There is no automated test gate for the schema, public commands or dependency direction.

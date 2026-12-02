@@ -7,20 +7,19 @@ against Markdown/YAML files inside the vault.
 
 from __future__ import annotations
 
-import argparse
 import re
-import sys
 from pathlib import Path
 
+if __package__:
+    from .vault_files import vault_files, vault_root
+else:  # Direct script invocation
+    from vault_files import vault_files, vault_root
+
 LINK_RE = re.compile(r"\[\[([^\]|#]+)(?:#[^\]|]+)?(?:\|[^\]]+)?\]\]")
-SKIP_DIRS = {".git", ".obsidian", "node_modules", ".cache", "dist", "build"}
 
 
 def iter_markdown(root: Path):
-    for path in root.rglob("*.md"):
-        if any(part in SKIP_DIRS for part in path.parts):
-            continue
-        yield path
+    return vault_files(root, {".md"})
 
 
 def candidates_for(root: Path, source: Path, target: str) -> list[Path]:
@@ -56,14 +55,7 @@ def check(root: Path) -> list[str]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Check Obsidian wikilinks in a KnowledgeOS vault.")
-    parser.add_argument("root", nargs="?", default=".", help="Vault root to check. Defaults to current directory.")
-    args = parser.parse_args()
-
-    root = Path(args.root).expanduser().resolve()
-    if not root.exists():
-        print(f"ERROR: root does not exist: {root}", file=sys.stderr)
-        return 2
+    root = vault_root("Check Obsidian wikilinks in a KnowledgeOS vault.")
 
     broken = check(root)
     if broken:
