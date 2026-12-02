@@ -1,13 +1,9 @@
 # Research Template
 
-## Summary
+## Current Judgment / Compiled Truth
 
-## Current Status / Judgment
-
-## Details
-
-## Evidence / Timeline
+## Evidence Timeline
 
 ## Relations
 
-## Next Actions
+## Sources

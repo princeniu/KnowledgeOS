@@ -24,19 +24,7 @@ config/taxonomy.yaml
 
 The agent should route by semantic keys like `projects`, `workflows`, `ideas`, and `research`, not by hardcoded folder assumptions.
 
-Default mappings:
-
-```yaml
-taxonomy:
-  inbox: "00-inbox"
-  projects: "02-projects"
-  workflows: "03-workflows"
-  ideas: "04-ideas"
-  learning: "05-learning"
-  research: "06-research"
-  reviews: "90-reviews"
-  archive: "99-archive"
-```
+The current paths are listed under `taxonomy` in the [configuration](config/taxonomy.yaml).
 
 ## 3. Customize only if needed
 
@@ -55,27 +43,14 @@ The key rule: **change folder names in config, not in agent prompts only.**
 
 ## 4. Give your agent the operating context
 
-Before asking the agent to save anything, tell it to read:
-
-```text
-MEMORY_RULES.md
-CAPTURE_PROTOCOL.md
-KNOWLEDGE_SCHEMA.md
-config/taxonomy.yaml
-```
-
-Useful starter prompt:
-
-```text
-Use this folder as my KnowledgeOS vault. Before writing, read MEMORY_RULES.md, CAPTURE_PROTOCOL.md, KNOWLEDGE_SCHEMA.md, and config/taxonomy.yaml. Route notes by semantic key, deduplicate before writing, filter private information, and update the daily log after manual captures.
-```
+Give the agent access to this vault and ask it to follow [the capture protocol](CAPTURE_PROTOCOL.md), starting with its required first reads.
 
 ## 5. Try a first capture
 
 Send your agent:
 
 ```text
-Save to KnowledgeOS: I started a small project to test a local-first habit tracker. The key decision is to keep data in plain Markdown before building any app UI.
+Save to KnowledgeOS: For the local-first habit tracker, we decided to record skipped days explicitly so the weekly review can distinguish a missed habit from missing data.
 ```
 
 Expected behavior:
@@ -84,21 +59,12 @@ Expected behavior:
 - remove private details if any
 - search for existing related notes
 - create or update the right Markdown file
-- update today's daily log under `90-reviews/daily/`
+- update today's daily log under the daily path in [the daily index](DAILY_LOG.md)
 - report the changed path
 
 ## 6. Enable optional packs later
 
-Optional packs are not active by default. Use them only when they match your life/work domain:
-
-- `optional-packs/career/`
-- `optional-packs/self-reflection/`
-- `optional-packs/design-ux-hfe/`
-- `optional-packs/trading-investing/`
-- `optional-packs/startup-builder/`
-- `optional-packs/content-creator/`
-- `optional-packs/engineering/`
-- `optional-packs/research-academic/`
+Find available domains under `optional_domains` in the config and open their READMEs from the [vault index](INDEX.md#optional-packs). Follow the [optional-domain rule](CAPTURE_PROTOCOL.md#optional-domains) to enable one.
 
 Two ways to use a pack:
 

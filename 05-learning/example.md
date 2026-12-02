@@ -1,10 +1,20 @@
-# Example Learning Topic
+---
+type: learning_note
+---
+# Missing observations
 
 ## Summary
-This is synthetic example content. Replace it with your own notes.
 
-## Why it matters
-Shows how this section can be structured without relying on private data.
+A missing record leaves an outcome unknown.
 
-## Next Actions
-- Customize this example or delete it after setup.
+## Key ideas
+
+Count recorded misses separately from days with no observation.
+
+## Application
+
+Report recorded successes, observed days and missing days in the weekly review.
+
+## Sources
+
+Synthetic worked example in this starter vault.

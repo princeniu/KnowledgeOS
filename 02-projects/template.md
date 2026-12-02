@@ -1,13 +1,15 @@
-# Projects Template
+# Project Template
 
-## Summary
+## Project Summary
 
-## Current Status / Judgment
+## Current Status
 
-## Details
+## Current Judgment / Compiled Truth
 
-## Evidence / Timeline
+## Key Decisions
 
-## Relations
+## Evidence Timeline
 
 ## Next Actions
+
+## Relations

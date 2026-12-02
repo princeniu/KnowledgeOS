@@ -56,7 +56,7 @@ The agent doesn't just write notes — it maintains a living knowledge system.
 The reusable value isn't the folder names. It's the operating protocol:
 
 1. **Capture only useful knowledge** — not raw transcript dumps
-2. **Filter noise and private details** — privacy scan before any write
+2. **Filter noise and private details** — apply the privacy filter before saving
 3. **Route by semantic category** — agents read `config/taxonomy.yaml`, not hardcoded paths
 4. **Deduplicate before writing** — update an existing page when it already covers the topic
 5. **Preserve source provenance** — where did this knowledge come from and when
@@ -91,18 +91,7 @@ Core pages maintain a **current judgment**, an **evidence timeline**, and **rela
 
 ## Agent Workflow
 
-Before writing, the agent reads: `MEMORY_RULES.md`, `CAPTURE_PROTOCOL.md`, `KNOWLEDGE_SCHEMA.md`, and `config/taxonomy.yaml`.
-
-Every save follows the same loop:
-
-1. Decide whether the content is worth saving
-2. Remove sensitive or private details
-3. Route by semantic category from `config/taxonomy.yaml`
-4. Search for duplicates
-5. Update an existing page when possible
-6. Create a new page only when needed
-7. Update the daily log
-8. Report what changed
+Use the [capture protocol](CAPTURE_PROTOCOL.md) for each save. It guides the agent from a raw input to a routed page and a daily entry. See a [worked capture and weekly synthesis](docs/example-workflow.md).
 
 ---
 
@@ -134,6 +123,8 @@ These scan for private identifiers, local paths, credentials, and broken wikilin
 ---
 
 ## Documentation
+
+- [Maintainer architecture and decisions](docs/architecture.md)
 
 - [`docs/why-knowledgeos.md`](docs/why-knowledgeos.md) — product philosophy and design rationale
 - [`docs/setup-hermes-agent.md`](docs/setup-hermes-agent.md) — operate the vault with an AI agent

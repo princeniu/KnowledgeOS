@@ -1,13 +1,11 @@
-# Ideas Template
+# Idea Template
 
 ## Summary
 
-## Current Status / Judgment
+## Why it matters
 
-## Details
+## Assumptions
 
-## Evidence / Timeline
+## Risks
 
-## Relations
-
-## Next Actions
+## Next action

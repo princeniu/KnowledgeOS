@@ -1,13 +1,9 @@
-# Reviews Template
+# Review Template
 
-## Summary
+## Captures
 
-## Current Status / Judgment
+## Updated Files
 
-## Details
+## Patterns
 
-## Evidence / Timeline
-
-## Relations
-
-## Next Actions
+## Open Questions

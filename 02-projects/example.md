@@ -1,10 +1,32 @@
-# Example SaaS Project
+---
+type: project
+---
+# Local-first habit tracker
 
-## Summary
-This is synthetic example content. Replace it with your own notes.
+## Project Summary
 
-## Why it matters
-Shows how this section can be structured without relying on private data.
+A synthetic project tests whether a plain-text habit record is easy to review.
+
+## Current Status
+
+The first draft stores one record per day.
+
+## Current Judgment / Compiled Truth
+
+Weekly review is the cheapest way to learn which fields are worth keeping.
+
+## Key Decisions
+
+Keep records in Markdown during the trial.
+
+## Evidence Timeline
+
+- 2026-01-05 — The first sample record included a date, a habit and a result.
 
 ## Next Actions
-- Customize this example or delete it after setup.
+
+Review a week of entries before adding fields.
+
+## Relations
+
+See the workflow example in the configured workflows area.

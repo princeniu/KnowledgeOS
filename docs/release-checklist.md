@@ -116,6 +116,8 @@ Suggested one-line description:
 
 ## 9. Final commands
 
+For changes to the starter itself, run the [contributor contract tests](architecture.md#contributor-checks) as well.
+
 Run:
 
 ```bash

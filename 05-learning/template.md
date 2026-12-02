@@ -1,13 +1,9 @@
-# Learning Template
+# Learning Note Template
 
 ## Summary
 
-## Current Status / Judgment
+## Key ideas
 
-## Details
+## Application
 
-## Evidence / Timeline
-
-## Relations
-
-## Next Actions
+## Sources

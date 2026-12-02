@@ -47,28 +47,15 @@ If information has long-term value but contains sensitive details:
 
 ## Classification
 
-Agents must read `config/taxonomy.yaml` and route by semantic key:
-
-- `projects` for long-running efforts
-- `workflows` for reusable process knowledge
-- `ideas` for product/research/business/writing ideas
-- `learning` for study material
-- `research` for source-backed compiled knowledge
-- `reviews` for daily/weekly/audit outputs
-- `archive` for stale material
-
-Do not hardcode personal folder assumptions. Users may rename folders.
+Follow the routing and duplicate-search steps in the [capture protocol](CAPTURE_PROTOCOL.md#manual-capture).
 
 ## Deduplication
 
-Before writing:
-
-1. Search the likely target folder.
-2. If the topic exists, update the existing page.
-3. If the content is repeated, do not save it again.
-4. If the content adds a new decision or status change, append a dated entry.
+A repeated fact needs no new entry. A new decision or status change belongs in its existing page with a date.
 
 ## Standard note format
+
+Use this entry format for a general note. A typed page uses the sections specified for its page type in [the taxonomy](config/taxonomy.yaml).
 
 ```md
 ## YYYY-MM-DD — Title

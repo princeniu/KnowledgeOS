@@ -1,13 +1,11 @@
-# Workflows Template
+# Workflow Template
 
-## Summary
+## Purpose
 
-## Current Status / Judgment
+## When to use
 
-## Details
+## Steps
 
-## Evidence / Timeline
+## Pitfalls
 
-## Relations
-
-## Next Actions
+## Verification

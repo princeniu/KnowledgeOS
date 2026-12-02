@@ -8,35 +8,13 @@ The goal is to customize the system without breaking the maintenance protocol.
 
 > Customize the taxonomy. Preserve the operating loop.
 
-You can rename folders, remove optional packs, add domains, or change review cadence. But the agent should still follow the same loop:
-
-1. decide whether content is worth saving
-2. filter private details
-3. route by semantic category
-4. search before writing
-5. update existing pages when possible
-6. preserve source provenance when relevant
-7. update daily or weekly synthesis
-8. report what changed
+Folder names, optional domains and review cadence can change independently. Keep the [capture procedure](../CAPTURE_PROTOCOL.md#manual-capture) as the entry point for agents.
 
 ## 1. Start with the default structure
 
 Do not rename everything on day one.
 
-Start with the default core folders:
-
-```text
-00-inbox/
-02-projects/
-03-workflows/
-04-ideas/
-05-learning/
-06-research/
-90-reviews/
-99-archive/
-```
-
-Use the system for a week, then rename only the parts that create friction.
+Use the routes in the [taxonomy](../config/taxonomy.yaml) for a week, then rename the ones that create friction.
 
 ## 2. Rename folders through taxonomy config
 
@@ -116,7 +94,7 @@ Recommended process:
 2. Observe repeated usage for a few weeks.
 3. Create a new folder only if it reduces friction.
 4. Add the new route to `config/taxonomy.yaml`.
-5. Add a README, template, and example page.
+5. Add a README, template and example page. Link the README from the appropriate section of `INDEX.md`. For a distributable optional pack, include an `agent-routing-rules.md` pointing to the optional-domain section of the capture protocol.
 6. Update agent prompts so the agent knows when to use it.
 
 Example:
@@ -128,13 +106,7 @@ optional_domains:
 
 ## 6. Update agent prompts after structural changes
 
-After changing taxonomy, update the instruction you give your agent.
-
-Minimum agent instruction:
-
-```text
-Before writing to KnowledgeOS, read MEMORY_RULES.md, CAPTURE_PROTOCOL.md, KNOWLEDGE_SCHEMA.md, config/taxonomy.yaml, and INDEX.md. Route by semantic key from taxonomy config. Search before writing. Update existing pages when possible. Update today's daily log after manual captures. Report what changed.
-```
+The [agent prompts](agent-prompts.md) read routes through the capture protocol. After renaming a folder, update its config value and repair incoming links. A new domain may also need guidance about when it applies.
 
 If you add a domain, include when to use it:
 
@@ -144,40 +116,11 @@ Use the client_work domain for active client projects, deliverables, stakeholder
 
 ## 7. Preserve privacy boundaries
 
-Do not weaken privacy rules when customizing.
-
-Avoid saving:
-
-- passwords or tokens
-- private addresses
-- raw transcripts
-- banking or identity details
-- private third-party information
-- sensitive personal context that does not need to be stored
-
-If a note has long-term value but includes sensitive details, save the abstract lesson and remove the raw details.
+Review [privacy filtering](../MEMORY_RULES.md#privacy-filter) when introducing new sources or sharing examples.
 
 ## 8. Preserve current judgment sections
 
-For active project, research, or workflow pages, prefer sections like:
-
-```md
-## Current Status
-
-## Current Judgment / Compiled Truth
-
-## Key Decisions
-
-## Evidence Timeline
-
-## Open Questions
-
-## Next Actions
-
-## Relations
-```
-
-These sections help future agents understand what is currently true without rereading all history.
+Follow [the page conventions](../KNOWLEDGE_SCHEMA.md#maintained-judgment-pattern) and the selected type's section list. Preserve the dated evidence behind changes in judgment.
 
 ## 9. Keep examples synthetic
 

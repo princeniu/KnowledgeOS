@@ -14,17 +14,7 @@ For example, the agent should think “this is a project memory” and then look
 
 ## Default core taxonomy
 
-```yaml
-taxonomy:
-  inbox: "00-inbox"
-  projects: "02-projects"
-  workflows: "03-workflows"
-  ideas: "04-ideas"
-  learning: "05-learning"
-  research: "06-research"
-  reviews: "90-reviews"
-  archive: "99-archive"
-```
+Read the current mappings under `taxonomy` in the [configuration](../config/taxonomy.yaml).
 
 ## Schema pack-lite
 
@@ -52,6 +42,8 @@ Update:
 learning: "05-studies"
 ```
 
+Update the affected navigation links in `INDEX.md` and in any notes that refer to the old folder. Verify the result using the release checks.
+
 ## Adding a new domain
 
 If a topic becomes frequent enough to deserve its own area:
@@ -60,7 +52,7 @@ If a topic becomes frequent enough to deserve its own area:
 2. Observe whether the topic repeats over time.
 3. Add a new folder only when it reduces friction.
 4. Add the new route to `config/taxonomy.yaml`.
-5. Update agent prompts so the agent knows when to use it.
+5. Follow the [domain setup steps](customization-playbook.md#5-add-a-new-domain-carefully) to register its README and pack guidance.
 
 ## Optional packs
 

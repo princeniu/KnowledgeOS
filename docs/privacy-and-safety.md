@@ -1,5 +1,3 @@
 # Privacy and Safety
 
-Do not store secrets, credentials, private identity data, private third-party information, or raw sensitive context.
-
-For public/template vaults, use synthetic examples only.
+Apply the [memory rules](../MEMORY_RULES.md#privacy-filter) before saving information. Use synthetic material in shared starter examples. Before distributing a vault, follow the [release checklist](release-checklist.md) for the scanner and manual review.
