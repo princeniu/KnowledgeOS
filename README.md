@@ -56,7 +56,7 @@ The agent doesn't just write notes — it maintains a living knowledge system.
 The reusable value isn't the folder names. It's the operating protocol:
 
 1. **Capture only useful knowledge** — not raw transcript dumps
-2. **Filter noise and private details** — privacy scan before any write
+2. **Filter noise and private details** — apply the privacy filter before saving
 3. **Route by semantic category** — agents read `config/taxonomy.yaml`, not hardcoded paths
 4. **Deduplicate before writing** — update an existing page when it already covers the topic
 5. **Preserve source provenance** — where did this knowledge come from and when

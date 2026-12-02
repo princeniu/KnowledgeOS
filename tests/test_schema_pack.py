@@ -41,15 +41,18 @@ class SchemaPack(unittest.TestCase):
         self.assertIn("### Optional domains", protocol.splitlines())
         for route in self.schema["optional_domains"].values():
             with self.subTest(route=route):
-                rules = (ROOT / route / "agent-routing-rules.md").read_text(encoding="utf-8")
-                self.assertIn("[[CAPTURE_PROTOCOL#Optional domains]]", rules)
+                readme = (ROOT / route / "README.md").read_text(encoding="utf-8")
+                if "(agent-routing-rules.md)" in readme:
+                    rules = (ROOT / route / "agent-routing-rules.md").read_text(encoding="utf-8")
+                    self.assertIn("[[CAPTURE_PROTOCOL#Optional domains]]", rules)
 
     def test_period_indexes_follow_the_configured_route(self):
         for index, cadence in (("DAILY_LOG.md", "daily"), ("WEEKLY_REVIEW.md", "weekly")):
             text = (ROOT / index).read_text(encoding="utf-8")
-            self.assertIn(f"<reviews>/{cadence}/", text)
+            template = re.search(r"```text\n([^\n]+)\n```", text)
+            self.assertIsNotNone(template)
+            self.assertTrue(template.group(1).startswith(f"<reviews>/{cadence}/"))
             self.assertIn("taxonomy.reviews", text)
-            self.assertNotIn(f"{self.schema['taxonomy']['reviews']}/{cadence}/", text)
 
     def test_page_type_templates(self):
         types = self.schema["page_types"]

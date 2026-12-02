@@ -52,7 +52,7 @@ If a topic becomes frequent enough to deserve its own area:
 2. Observe whether the topic repeats over time.
 3. Add a new folder only when it reduces friction.
 4. Add the new route to `config/taxonomy.yaml`.
-5. Update agent prompts so the agent knows when to use it.
+5. Follow the [domain setup steps](customization-playbook.md#5-add-a-new-domain-carefully) to register its README and pack guidance.
 
 ## Optional packs
 

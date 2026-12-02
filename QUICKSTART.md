@@ -50,7 +50,7 @@ Give the agent access to this vault and ask it to follow [the capture protocol](
 Send your agent:
 
 ```text
-Save to KnowledgeOS: I started a small project to test a local-first habit tracker. The key decision is to keep data in plain Markdown before building any app UI.
+Save to KnowledgeOS: For the local-first habit tracker, we decided to record skipped days explicitly so the weekly review can distinguish a missed habit from missing data.
 ```
 
 Expected behavior:

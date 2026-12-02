@@ -1,9 +1,16 @@
 """Exercise the two release commands with synthetic vaults."""
+from contextlib import redirect_stderr, redirect_stdout
+import errno
+from io import StringIO
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
+
+from docs.scripts import check_wikilinks, privacy_scan
 
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "docs" / "scripts"
@@ -70,6 +77,47 @@ class VaultChecks(unittest.TestCase):
             f"page.md:2: [credentials] {public} {marker}",
             f"page.md:3: [private_identity] {account} {public}",
         ])
+
+    def test_domain_punctuation(self):
+        domain = "prince" + "niu.com"
+        self.write("notes.md", f"See https://{domain}.\nhttps://{domain}.example")
+        result = run_check(PRIVACY, self.root)
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(result.stdout.splitlines(), [
+            "Privacy scan failed: 1 finding(s).",
+            f"notes.md:2: [private_identity] https://{domain}.example",
+        ])
+
+    def test_legacy_host_encoding_preserves_the_diagnostic_text(self):
+        marker = "pass" + "word: 演示"
+        (self.root / "old.txt").write_bytes(marker.encode("gbk"))
+        original = Path.read_text
+
+        def read_with_host_default(path, encoding=None, **kwargs):
+            return original(path, encoding=encoding or "gbk", **kwargs)
+
+        with patch.object(Path, "read_text", read_with_host_default):
+            self.assertEqual(privacy_scan.scan(self.root), [f"old.txt:1: [credentials] {marker}"])
+
+    def test_io_error_cannot_pass_either_command(self):
+        error = OSError(errno.EIO, "unreadable vault")
+        for command in (check_wikilinks, privacy_scan):
+            with self.subTest(command=command.__name__), patch.object(sys, "argv", ["check", str(self.root)]):
+                out, err = StringIO(), StringIO()
+                with patch("os.scandir", side_effect=error), redirect_stderr(err), redirect_stdout(out):
+                    self.assertEqual(command.main(), 2)
+                self.assertIn("unreadable vault", err.getvalue())
+                self.assertEqual(out.getvalue(), "")
+
+    def test_cli_leaves_no_local_bytecode(self):
+        scripts = self.root / "scripts"
+        shutil.copytree(SCRIPTS, scripts, ignore=shutil.ignore_patterns("__pycache__"))
+        before = set(self.root.rglob("*"))
+        for name in (LINKS, PRIVACY):
+            result = subprocess.run([sys.executable, str(scripts / name), str(self.root)],
+                                    capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stdout)
+            self.assertEqual(set(self.root.rglob("*")), before)
 
     def test_missing_root(self):
         for script in (LINKS, PRIVACY):

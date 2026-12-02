@@ -21,5 +21,5 @@ Follow CAPTURE_PROTOCOL.md to update the relevant project memory with this decis
 ## Weekly review
 
 ```text
-Read WEEKLY_REVIEW.md and the recent daily records. Use relevant project, workflow and research pages to explain decisions, recurring patterns, stale or conflicting notes, unresolved questions and next actions. Trace factual claims to the source pages. Save the synthesis at the configured weekly path and update the weekly index.
+Follow CAPTURE_PROTOCOL.md, including its required first reads and shared-file editing procedure. Read WEEKLY_REVIEW.md and the recent daily records. Use relevant project, workflow and research pages to explain decisions, recurring patterns, stale or conflicting notes, unresolved questions and next actions. Trace factual claims to the source pages. Save the synthesis at the configured weekly path and update the weekly index.
 ```

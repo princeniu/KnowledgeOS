@@ -8,12 +8,17 @@ against Markdown/YAML files inside the vault.
 from __future__ import annotations
 
 import re
+import sys
 from pathlib import Path
 
+if __name__ == "__main__":
+    # A release check can run immediately before the user copies the vault.
+    sys.dont_write_bytecode = True
+
 if __package__:
-    from .vault_files import vault_files, vault_root
+    from .vault_files import run_check, vault_files
 else:  # Direct script invocation
-    from vault_files import vault_files, vault_root
+    from vault_files import run_check, vault_files
 
 LINK_RE = re.compile(r"\[\[([^\]|#]+)(?:#[^\]|]+)?(?:\|[^\]]+)?\]\]")
 
@@ -55,17 +60,12 @@ def check(root: Path) -> list[str]:
 
 
 def main() -> int:
-    root = vault_root("Check Obsidian wikilinks in a KnowledgeOS vault.")
-
-    broken = check(root)
-    if broken:
-        print(f"Wikilink check failed: {len(broken)} broken link(s).")
-        for item in broken:
-            print(item)
-        return 1
-
-    print("Wikilink check passed: 0 broken links.")
-    return 0
+    return run_check(
+        check,
+        "Check Obsidian wikilinks in a KnowledgeOS vault.",
+        passed="Wikilink check passed: 0 broken links.",
+        failed="Wikilink check failed: {count} broken link(s).",
+    )
 
 
 if __name__ == "__main__":

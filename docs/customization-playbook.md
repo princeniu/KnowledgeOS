@@ -94,7 +94,7 @@ Recommended process:
 2. Observe repeated usage for a few weeks.
 3. Create a new folder only if it reduces friction.
 4. Add the new route to `config/taxonomy.yaml`.
-5. Add a README, template, and example page.
+5. Add a README, template and example page. Link the README from the appropriate section of `INDEX.md`. For a distributable optional pack, include an `agent-routing-rules.md` pointing to the optional-domain section of the capture protocol.
 6. Update agent prompts so the agent knows when to use it.
 
 Example:

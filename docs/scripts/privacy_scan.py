@@ -9,12 +9,17 @@ flag user-specific names, absolute paths, credentials, and platform identifiers.
 from __future__ import annotations
 
 import re
+import sys
 from pathlib import Path
 
+if __name__ == "__main__":
+    # A release check can run immediately before the user copies the vault.
+    sys.dont_write_bytecode = True
+
 if __package__:
-    from .vault_files import vault_files, vault_root
+    from .vault_files import run_check, vault_files
 else:  # Direct script invocation
-    from vault_files import vault_files, vault_root
+    from vault_files import run_check, vault_files
 
 DEFAULT_PATTERNS = {
     "private_identity": r"Prince|princeniu|Zhuo\s*Niu|牛拙",
@@ -27,7 +32,7 @@ DEFAULT_PATTERNS = {
 # Exempt only the account/domain text when checking for private identities.
 PUBLIC_REFERENCES = re.compile(
     r"https://img\.shields\.io/badge/Case_Study-princeniu\.com-gold(?![\w-])|"
-    r"(?<![\w.@/-])(?:https?://)?(?:github\.com/princeniu(?![\w-])|princeniu\.com(?![.\w-]))"
+    r"(?<![\w.@/-])(?:https?://)?(?:github\.com/princeniu(?![\w-])|princeniu\.com(?![\w-]|\.[\w-]))"
 )
 
 SCAN_EXTENSIONS = {".md", ".txt", ".yaml", ".yml", ".json", ".toml", ".py", ".sh", ""}
@@ -45,7 +50,11 @@ def scan(root: Path) -> list[str]:
         # Do not flag the scanner's own pattern definitions.
         if path.resolve() == self_path:
             continue
-        text = path.read_text(encoding="utf-8", errors="ignore")
+        try:
+            text = path.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            # Older vaults may contain text in the host's default encoding.
+            text = path.read_text(errors="ignore")
         for line_no, line in enumerate(text.splitlines(), 1):
             for name, pattern in compiled.items():
                 subject = PUBLIC_REFERENCES.sub(" ", line) if name == "private_identity" else line
@@ -56,17 +65,12 @@ def scan(root: Path) -> list[str]:
 
 
 def main() -> int:
-    root = vault_root("Scan a KnowledgeOS vault for private data before publishing.")
-
-    findings = scan(root)
-    if findings:
-        print(f"Privacy scan failed: {len(findings)} finding(s).")
-        for finding in findings:
-            print(finding)
-        return 1
-
-    print("Privacy scan passed: 0 findings.")
-    return 0
+    return run_check(
+        scan,
+        "Scan a KnowledgeOS vault for private data before publishing.",
+        passed="Privacy scan passed: 0 findings.",
+        failed="Privacy scan failed: {count} finding(s).",
+    )
 
 
 if __name__ == "__main__":
