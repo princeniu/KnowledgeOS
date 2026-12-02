@@ -34,7 +34,7 @@ SCAN_EXTENSIONS = {".md", ".txt", ".yaml", ".yml", ".json", ".toml", ".py", ".sh
 
 
 def iter_files(root: Path):
-    return vault_files(root, SCAN_EXTENSIONS)
+    return (path for path in vault_files(root) if path.suffix in SCAN_EXTENSIONS)
 
 
 def scan(root: Path) -> list[str]:

@@ -18,10 +18,10 @@ def vault_root(description):
     return root
 
 
-def vault_files(root, extensions):
+def vault_files(root):
     for directory, subdirs, filenames in os.walk(root):
         subdirs[:] = sorted(name for name in subdirs if name not in SKIP_NAMES)
         for name in sorted(filenames):
             path = Path(directory) / name
-            if name not in SKIP_NAMES and path.suffix in extensions and path.is_file():
+            if name not in SKIP_NAMES and path.is_file():
                 yield path

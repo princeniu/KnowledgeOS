@@ -19,7 +19,7 @@ LINK_RE = re.compile(r"\[\[([^\]|#]+)(?:#[^\]|]+)?(?:\|[^\]]+)?\]\]")
 
 
 def iter_markdown(root: Path):
-    return vault_files(root, {".md"})
+    return (path for path in vault_files(root) if path.match("*.md"))
 
 
 def candidates_for(root: Path, source: Path, target: str) -> list[Path]:

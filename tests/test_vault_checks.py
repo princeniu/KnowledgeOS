@@ -35,11 +35,16 @@ class VaultChecks(unittest.TestCase):
         result = run_check(LINKS, self.root)
         self.assertEqual(result.returncode, 1)
         self.assertEqual(result.stdout, "Wikilink check failed: 1 broken link(s).\n"
-                         "notes/A.md:1: [[missing]]\n")
+                         f"{Path('notes/A.md')}:1: [[missing]]\n")
         self.write("missing.md", "")
         self.assertEqual(run_check(LINKS, self.root, ".").stdout,
                          "Wikilink check passed: 0 broken links.\n")
         self.assertEqual(run_check(PRIVACY, self.root).stdout, "Privacy scan passed: 0 findings.\n")
+
+    def test_markdown_matching_follows_host_path_rules(self):
+        self.write("notes/UPPER.MD", "[[missing]]")
+        self.assertEqual(run_check(LINKS, self.root).returncode,
+                         int(Path("UPPER.MD").match("*.md")))
 
     def test_scan_types_and_exclusions(self):
         marker = "pass" + "word: synthetic"
@@ -49,7 +54,7 @@ class VaultChecks(unittest.TestCase):
         result = run_check(PRIVACY, self.root)
         self.assertEqual(result.returncode, 1)
         self.assertEqual(set(result.stdout.splitlines()[1:]), {
-            f"{name}:1: [credentials] [[missing]] {marker}" for name in ("config.toml", "notes/NOTICE")
+            f"{Path(name)}:1: [credentials] [[missing]] {marker}" for name in ("config.toml", "notes/NOTICE")
         })
         self.assertEqual(run_check(LINKS, self.root).returncode, 0)
 
